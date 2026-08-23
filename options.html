@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings — HNS Wayfinder</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2 16.3 12 12 20.8 7.7 12 12 3.2Z" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="12" r="2.7" fill="currentColor"/>
+              <path d="M3.2 12h4.5M16.3 12h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">HNS WAYFINDER</div>
+            <div class="brand-kicker">Settings</div>
+          </div>
+        </div>
+        <span class="version" id="version">v0.1.0</span>
+      </header>
+
+      <section class="page-card">
+        <p class="eyebrow">Resolution controls</p>
+        <h1>Choose how Wayfinder handles the edge of the map.</h1>
+        <p class="lede">Direct Handshake resolution is the preferred route. Gateway fallback remains available for compatibility and is deliberately visible.</p>
+
+        <div class="settings-grid">
+          <section class="settings-section">
+            <h2>Extension behavior</h2>
+            <div class="setting-stack">
+              <div class="switch-row">
+                <div class="switch-copy">
+                  <strong>Handshake detection</strong>
+                  <span>Check failed DNS navigations against both roots.</span>
+                </div>
+                <label class="switch">
+                  <input id="enabled" type="checkbox">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span class="sr-only">Enable Handshake detection</span>
+                </label>
+              </div>
+
+              <div class="switch-row">
+                <div class="switch-copy">
+                  <strong>Automatic gateway fallback</strong>
+                  <span>Skip the warning screen for confirmed Handshake-only names.</span>
+                </div>
+                <label class="switch">
+                  <input id="auto-gateway" type="checkbox">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span class="sr-only">Enable automatic gateway fallback</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section">
+            <h2>Gateway</h2>
+            <p>The gateway is used only when you choose it or enable automatic fallback.</p>
+            <div class="form-row">
+              <label class="field-label" for="gateway-domain">Gateway domain</label>
+              <input class="text-field" id="gateway-domain" type="text" autocomplete="off" spellcheck="false">
+              <span class="form-help">For example, <code>par.ks</code> becomes <code>par.ks.hns.to</code>.</span>
+            </div>
+          </section>
+
+          <section class="settings-section wide">
+            <h2>Native Handshake resolution</h2>
+            <p>Chrome stable does not let an extension replace the browser resolver. Configure Secure DNS once to browse Handshake addresses directly.</p>
+            <div class="code-chip">
+              <code>https://hnsdoh.com/dns-query</code>
+              <button class="btn btn-quiet" id="copy-doh" type="button">Copy</button>
+            </div>
+            <div class="button-cluster">
+              <button class="btn btn-primary" id="open-dns-settings" type="button">Open Chrome Secure DNS</button>
+              <button class="btn btn-secondary" id="clear-cache" type="button">Clear resolver cache</button>
+            </div>
+          </section>
+
+          <section class="settings-section wide">
+            <h2>Test a name</h2>
+            <p>Wayfinder compares the Handshake result with conventional DNS before labeling a name Handshake-only.</p>
+            <div class="address-row-test">
+              <input class="text-field" id="test-name" type="text" value="par.ks" autocomplete="off" spellcheck="false">
+              <button class="btn btn-secondary" id="test-button" type="button">Run check</button>
+            </div>
+            <div class="status" id="test-status" data-tone="neutral" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="test-status-text">No check run yet.</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="save" type="button">Save settings</button>
+          <button class="btn btn-secondary" id="reset" type="button">Restore defaults</button>
+          <span class="save-state" id="save-state" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="divider"></div>
+        <div class="notice"><strong>Gateway safety:</strong> a gateway terminates the connection on your behalf. Treat gateway pages as a compatibility preview, not a private or authenticated channel. Wayfinder contains no telemetry.</div>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

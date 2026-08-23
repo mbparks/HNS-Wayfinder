@@ -1,0 +1,17 @@
+.address-row-test {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+code {
+  color: var(--ink);
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+@media (max-width: 560px) {
+  .address-row-test {
+    grid-template-columns: 1fr;
+  }
+}

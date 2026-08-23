@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Handshake name found — HNS Wayfinder</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="page.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2 16.3 12 12 20.8 7.7 12 12 3.2Z" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="12" r="2.7" fill="currentColor"/>
+              <path d="M3.2 12h4.5M16.3 12h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">HNS WAYFINDER</div>
+            <div class="brand-kicker">Handshake web access</div>
+          </div>
+        </div>
+        <span class="version" id="version">v0.1.0</span>
+      </header>
+
+      <section class="page-card" id="content" hidden>
+        <p class="eyebrow">Handshake name confirmed</p>
+        <h1 id="headline">This name lives beyond conventional DNS.</h1>
+        <p class="lede">Wayfinder found a web address through the Handshake root and did not find the same address through conventional Domain Name System (DNS) resolution.</p>
+
+        <div class="target-box">
+          <span class="target-label">Requested address</span>
+          <span class="target-value" id="target-url"></span>
+        </div>
+
+        <div class="choice-grid">
+          <article class="choice-card recommended">
+            <span class="mini-badge">Recommended</span>
+            <h2>Use native resolution</h2>
+            <p>Configure Chrome to use a Handshake-capable Domain Name System over HTTPS (DoH) resolver. The address stays visible as the real Handshake name.</p>
+            <div class="code-chip">
+              <code>https://hnsdoh.com/dns-query</code>
+              <button class="btn btn-quiet" id="copy-doh" type="button">Copy</button>
+            </div>
+            <div class="button-cluster">
+              <button class="btn btn-primary" id="open-dns-settings" type="button">Open Secure DNS</button>
+              <button class="btn btn-secondary" id="retry-native" type="button">Try again</button>
+            </div>
+          </article>
+
+          <article class="choice-card warning">
+            <span class="mini-badge">Compatibility route</span>
+            <h2>Continue through a gateway</h2>
+            <p>A gateway is convenient, but it becomes a trusted intermediary that can observe or modify traffic. Do not use it for passwords, wallets, private data, or sensitive work.</p>
+            <button class="btn btn-warn" id="continue-gateway" type="button">Continue through gateway</button>
+          </article>
+        </div>
+
+        <div class="switch-row">
+          <div class="switch-copy">
+            <strong>Automatically use the gateway next time</strong>
+            <span>This applies only after Wayfinder confirms a Handshake-only result.</span>
+          </div>
+          <label class="switch">
+            <input id="auto-gateway" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="sr-only">Automatically use the gateway for confirmed Handshake names</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="page-card" id="error-card" hidden>
+        <p class="eyebrow">Navigation context unavailable</p>
+        <h1>Wayfinder lost the trail.</h1>
+        <p class="lede" id="error-text">The original address is no longer available. Open the extension and enter it again.</p>
+        <button class="btn btn-primary" id="open-options" type="button">Open Wayfinder settings</button>
+      </section>
+    </main>
+    <script type="module" src="interstitial.js"></script>
+  </body>
+</html>

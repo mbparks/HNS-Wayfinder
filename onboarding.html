@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome — HNS Wayfinder</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="page.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2 16.3 12 12 20.8 7.7 12 12 3.2Z" stroke="currentColor" stroke-width="1.7"/>
+              <circle cx="12" cy="12" r="2.7" fill="currentColor"/>
+              <path d="M3.2 12h4.5M16.3 12h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">HNS WAYFINDER</div>
+            <div class="brand-kicker">Handshake web access</div>
+          </div>
+        </div>
+        <span class="version" id="version">v0.1.0</span>
+      </header>
+
+      <section class="page-card">
+        <p class="eyebrow">Welcome to the alternate root</p>
+        <h1>Open web names such as par.ks.</h1>
+        <p class="lede">Wayfinder recognizes sites resolved by the Handshake Name System (HNS), keeps namespace collisions visible, and gives you a direct path plus a compatibility fallback.</p>
+
+        <div class="choice-grid">
+          <article class="choice-card recommended">
+            <span class="mini-badge">Best browsing</span>
+            <h2>1. Configure Secure DNS</h2>
+            <p>This lets Chrome resolve Handshake names at their original address. In Chrome settings, choose a custom Secure DNS provider and paste this endpoint.</p>
+            <div class="code-chip">
+              <code>https://hnsdoh.com/dns-query</code>
+              <button class="btn btn-quiet" id="copy-doh" type="button">Copy</button>
+            </div>
+            <div class="button-cluster">
+              <button class="btn btn-primary" id="open-dns-settings" type="button">Open Secure DNS</button>
+            </div>
+          </article>
+
+          <article class="choice-card">
+            <span class="mini-badge">Quick start</span>
+            <h2>2. Try a Handshake name</h2>
+            <p>Use the toolbar popup, type <code>hns</code> in Chrome’s address bar, or try the example below. If direct DNS is unavailable, Wayfinder will explain the gateway option.</p>
+            <div class="button-cluster">
+              <button class="btn btn-primary" id="try-example" type="button">Open par.ks</button>
+              <button class="btn btn-secondary" id="open-options" type="button">Review settings</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="notice"><strong>A gateway is not direct resolution.</strong> It can observe or modify content and should never be used for credentials, wallets, or sensitive information. Automatic gateway fallback begins turned off. DNS queries made by Wayfinder are sent to the configured public resolvers.</div>
+      </section>
+    </main>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>
